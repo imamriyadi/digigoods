@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Enhanced JaCoCo Configuration for Digigoods API -->
+<!-- This configuration should be added to the JaCoCo plugin in pom.xml -->
+
+<configuration>
+    <!-- Exclude classes that don't need coverage -->
+    <excludes>
+        <!-- Model/Entity classes (POJOs with Lombok) -->
+        <exclude>**/model/**</exclude>
+        
+        <!-- DTOs (Data Transfer Objects) -->
+        <exclude>**/dto/**</exclude>
+        
+        <!-- Main application class -->
+        <exclude>**/DigigoodsApplication.class</exclude>
+        
+        <!-- Configuration classes -->
+        <exclude>**/*Config.class</exclude>
+        <exclude>**/config/**</exclude>
+        
+        <!-- Exception classes (simple POJOs) -->
+        <exclude>**/exception/*Exception.class</exclude>
+        
+        <!-- Generated code -->
+        <exclude>**/*$*</exclude>
+        
+        <!-- Lombok generated methods -->
+        <exclude>**/*$Builder.class</exclude>
+    </excludes>
+    
+    <!-- Coverage rules and limits -->
+    <rules>
+        <rule>
+            <element>BUNDLE</element>
+            <limits>
+                <limit>
+                    <counter>LINE</counter>
+                    <value>COVEREDRATIO</value>
+                    <minimum>0.85</minimum>
+                </limit>
+                <limit>
+                    <counter>BRANCH</counter>
+                    <value>COVEREDRATIO</value>
+                    <minimum>0.80</minimum>
+                </limit>
+                <limit>
+                    <counter>METHOD</counter>
+                    <value>COVEREDRATIO</value>
+                    <minimum>0.90</minimum>
+                </limit>
+            </limits>
+        </rule>
+        
+        <!-- Service layer specific rules -->
+        <rule>
+            <element>CLASS</element>
+            <includes>
+                <include>**/service/*Service</include>
+            </includes>
+            <limits>
+                <limit>
+                    <counter>LINE</counter>
+                    <value>COVEREDRATIO</value>
+                    <minimum>0.90</minimum>
+                </limit>
+                <limit>
+                    <counter>BRANCH</counter>
+                    <value>COVEREDRATIO</value>
+                    <minimum>0.85</minimum>
+                </limit>
+            </limits>
+        </rule>
+        
+        <!-- Controller layer specific rules -->
+        <rule>
+            <element>CLASS</element>
+            <includes>
+                <include>**/controller/*Controller</include>
+            </includes>
+            <excludes>
+                <exclude>**/controller/GlobalExceptionHandler</exclude>
+            </excludes>
+            <limits>
+                <limit>
+                    <counter>LINE</counter>
+                    <value>COVEREDRATIO</value>
+                    <minimum>0.80</minimum>
+                </limit>
+            </limits>
+        </rule>
+    </rules>
+</configuration>
